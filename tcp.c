@@ -44,4 +44,8 @@ void tcp(const u_char* paquet, int verbosite)
             break;
     }
 
+    if(src_port == 20 || dst_port == 21 || src_port == 21)
+    {
+        ftp(paquet+data_offset, verbosite);
+    }
 }

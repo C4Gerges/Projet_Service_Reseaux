@@ -56,3 +56,6 @@ void icmpv6_msg(const u_char*, int);
 
 //tcp.c
 void tcp(const u_char*, int);
+
+//ftp.c
+void ftp(const u_char*, int);

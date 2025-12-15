@@ -2,7 +2,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -std=c11
 LDFLAGS = -lpcap
 
-SRC = main.c ethernet.c ip.c arp.c udp.c icmp.c tcp.c
+SRC = main.c ethernet.c ip.c arp.c udp.c icmp.c tcp.c ftp.c
 OBJ = $(SRC:.c=.o)
 EXEC = analyseur
 
