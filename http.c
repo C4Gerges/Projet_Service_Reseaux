@@ -71,52 +71,49 @@ void http_request(const u_char *paquet, int data, int verbosite)
 void http_rep(const u_char* paquet, int data, int verbosite)
 {
     int position = rep_header(paquet, data);
-    if (position < 0) 
-    {
-        printf("\n===== HTTP =====\n");
-        printf("header illisible\n");
-    }
-    
-    const u_char* header = paquet + position;
-    int taille = requet_taille(header, data);
-
-    if (taille < 0) 
-    {
-        printf("\n===== HTTP =====\n");
-        printf("header illisible\n");
-    }
-    else
-    { 
-        char *requete = malloc((sizeof(char))*taille + 1);
-        if (requete == NULL) {
-            printf("erreur malloc http ligne 29");
-            exit(EXIT_FAILURE);
-        }
+    if (position >= 0) 
+    {  
+        const u_char* header = paquet + position;
+        int taille = requet_taille(header, data);
         
-        memcpy(requete, paquet, (sizeof(char))*taille);
-        requete[taille] = '\0';
-        switch (verbosite) {
-            case 1:
+        if (taille < 0) 
+        {
+            printf("\n===== HTTP =====\n");
+            printf("header illisible\n");
+        }
+        else
+        { 
+            char *requete = malloc((sizeof(char))*taille + 1);
+            if (requete == NULL) {
+                printf("erreur malloc http ligne 29");
+                exit(EXIT_FAILURE);
+            }
+            
+            memcpy(requete, paquet, (sizeof(char))*taille);
+            requete[taille] = '\0';
+            switch (verbosite) {
+                case 1:
                 printf(" (HTTP) ");
                 break;
-            case 2:
+                case 2:
                 printf("[HTTP] : ");
                 for (int i = 0; 
                     (requete[i] != '\r') && (requete[i+1] != '\n'); 
                     i++)
-                {
-                    printf("%c", requete[i]);
-                }
-                printf("\n");
-                break;
-            
-            case 3:
+                    {
+                        printf("%c", requete[i]);
+                    }
+                    printf("\n");
+                    break;
+                    
+                case 3:
                 printf("\n===== HTTP =====\n");
                 printf("%s\n", paquet);
                 break;
+            }
+                
+                
+            free(requete);
         }
-        
-        
-        free(requete);
-    }
-} 
+    } 
+}
