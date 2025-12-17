@@ -55,7 +55,11 @@ void icmp_msg(const u_char*, int);
 void icmpv6_msg(const u_char*, int);
 
 //tcp.c
-void tcp(const u_char*, int);
+void tcp(const u_char*, int, int);
 
 //ftp.c
 void ftp(const u_char*, int);
+
+//http.c
+void http_request(const u_char*, int, int);
+void http_rep(const u_char*, int, int); 
