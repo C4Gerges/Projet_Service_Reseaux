@@ -63,3 +63,7 @@ void ftp(const u_char*, int);
 //http.c
 void http_request(const u_char*, int, int);
 void http_rep(const u_char*, int, int); 
+
+//smtp.c
+void smtp_request(const u_char*, int, int);
+void smtp_response(const u_char*, int, int);

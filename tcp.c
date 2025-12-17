@@ -69,4 +69,12 @@ void tcp(const u_char* paquet, int taille, int verbosite)
     {
         http_rep(paquet+data_offset, data, verbosite);
     }
+    else if ((dst_port == 25 || dst_port == 587) && is_push(flags))
+    {
+        smtp_request(paquet + data_offset, data, verbosite);
+    }
+    else if ((src_port == 25 || src_port == 587) && is_push(flags))
+    {
+        smtp_response(paquet + data_offset, data, verbosite);
+    }
 }

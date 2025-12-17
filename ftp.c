@@ -1,5 +1,4 @@
 #include "analyseur.h"
-#include <ctype.h>
 
 #define FTP_MAX_LINE 512
 #define FTP_PREVIEW 32
