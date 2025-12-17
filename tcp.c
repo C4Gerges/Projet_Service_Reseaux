@@ -12,7 +12,18 @@ static void flags_to_str(u_char flags, char *buf, size_t len)
     buf[i] = '\0';
 }
 
-void tcp(const u_char* paquet, int verbosite)
+int is_push(char* buff)
+{
+    for(int i = 0; buff[i] !=0 ; i++)
+    {
+        if(buff[i]=='P')
+            return 1;
+    }
+
+    return 0;
+}
+
+void tcp(const u_char* paquet, int taille, int verbosite)
 {
     struct tcphdr* tete_tcp = (struct tcphdr*) paquet;
     unsigned short data_offset = tete_tcp->th_off * 4;
@@ -22,6 +33,8 @@ void tcp(const u_char* paquet, int verbosite)
 
     char flags[7] = "------";
     flags_to_str(tete_tcp->th_flags, flags, sizeof(flags));
+
+    int data = taille - data_offset;
 
     switch (verbosite) {
         case 1:
@@ -47,5 +60,13 @@ void tcp(const u_char* paquet, int verbosite)
     if(src_port == 20 || dst_port == 21 || src_port == 21)
     {
         ftp(paquet+data_offset, verbosite);
+    }
+    else if (dst_port == 80 && is_push(flags))
+    {
+        http_request(paquet+data_offset, data, verbosite);
+    }
+    else if (src_port == 80 && is_push(flags))
+    {
+        http_rep(paquet+data_offset, data, verbosite);
     }
 }

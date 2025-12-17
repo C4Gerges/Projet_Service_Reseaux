@@ -7,7 +7,8 @@ void ipV4(const u_char* paquet, int verbosite)
 {
     struct ip * paquet_ip = (struct ip*) paquet;
     unsigned int taille = paquet_ip->ip_hl*4;
-   
+    int data = ntohs(paquet_ip->ip_len) - taille;
+
     //affichage d'adresse
     char dst[INET_ADDRSTRLEN];
     char src[INET_ADDRSTRLEN];
@@ -17,6 +18,7 @@ void ipV4(const u_char* paquet, int verbosite)
     //Pour les flags
     unsigned short flags_offset = (paquet[6] << 8) | paquet[7];
     unsigned short flags = flags_offset >> 13;
+
 
     switch (verbosite)
     {
@@ -77,7 +79,7 @@ void ipV4(const u_char* paquet, int verbosite)
     }
     switch (paquet_ip->ip_p) {
         case PROTO_TCP:
-            tcp(paquet + taille, verbosite);
+            tcp(paquet + taille,  data, verbosite);
             break;
         case PROTO_UDP:
             udp(paquet + taille, verbosite);
@@ -99,6 +101,7 @@ void ipV6(const u_char* paquet, int verbosite)
     char src[INET6_ADDRSTRLEN];
     inet_ntop(AF_INET6, &(ip6->ip6_src) ,src, sizeof(src));
     inet_ntop(AF_INET6, &(ip6->ip6_dst) ,dst, sizeof(dst));
+    int data = ntohs(ip6->ip6_ctlun.ip6_un1.ip6_un1_plen);
 
     switch (verbosite)
     {
@@ -147,7 +150,7 @@ void ipV6(const u_char* paquet, int verbosite)
     }
     switch (ip6->ip6_ctlun.ip6_un1.ip6_un1_nxt) {
         case PROTO_TCP:
-            tcp(paquet + sizeof(struct ip6_hdr), verbosite);
+            tcp(paquet + sizeof(struct ip6_hdr), data, verbosite);
             break;
         case PROTO_UDP:
             udp(paquet + sizeof(struct ip6_hdr), verbosite);
