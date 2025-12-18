@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <ctype.h>
 #include <net/ethernet.h>
 #include <netinet/if_ether.h>
 #include <netinet/ip.h>
@@ -65,5 +66,10 @@ void http_request(const u_char*, int, int);
 void http_rep(const u_char*, int, int); 
 
 //smtp.c
-void smtp_request(const u_char*, int, int);
-void smtp_response(const u_char*, int, int);
+void smtp_cmd(const u_char*, int, int);
+void smtp_rep(const u_char*, int, int);
+
+//imap.c
+void imap_request(const u_char*, int, int);
+void imap_rep(const u_char*, int, int); 
+
