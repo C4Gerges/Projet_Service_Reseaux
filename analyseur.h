@@ -59,7 +59,7 @@ void icmpv6_msg(const u_char*, int);
 void tcp(const u_char*, int, int);
 
 //ftp.c
-void ftp(const u_char*, int);
+void ftp(const u_char*, int, int);
 
 //http.c
 void http_request(const u_char*, int, int);
@@ -76,3 +76,6 @@ void imap_rep(const u_char*, int, int);
 //pop.c
 void pop_request(const u_char*, int, int);
 void pop_rep(const u_char*, int, int);
+
+//telnet.c
+void telnet(const u_char*, int, int);
