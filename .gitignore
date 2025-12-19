@@ -1,5 +1,8 @@
 #Les points o
 *.O
 
+#texte 
+*.txt
+
 #.exe
 analyseur
