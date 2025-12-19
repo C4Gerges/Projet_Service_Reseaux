@@ -33,9 +33,9 @@ void ipV4(const u_char* paquet, int verbosite)
             printf("%s", src);
             printf (" > ");
             printf("%s", dst);
-            if(paquet_ip->ip_p == PROTO_TCP) printf("Protocol : TCP");
-            else if(paquet_ip->ip_p == PROTO_UDP) printf("Protocol : UDP");
-            else if(paquet_ip->ip_p == PROTO_ICMP) printf("Protocol : ICMP");
+            if(paquet_ip->ip_p == PROTO_TCP) printf(" Protocol : TCP");
+            else if(paquet_ip->ip_p == PROTO_UDP) printf(" Protocol : UDP");
+            else if(paquet_ip->ip_p == PROTO_ICMP) printf(" Protocol : ICMP");
             else printf("Portocol : %hu", paquet_ip->ip_p);
             printf("\n");
             break;
@@ -54,9 +54,9 @@ void ipV4(const u_char* paquet, int verbosite)
             printf("TTL: %hu\n", paquet_ip->ip_ttl);
             printf("Checksum: 0x%04x\n", ntohs(paquet_ip->ip_sum));
             
-            if(paquet_ip->ip_p == PROTO_TCP) printf("Protocol : TCP");
-            else if(paquet_ip->ip_p == PROTO_UDP) printf("Protocol : UDP");
-            else if(paquet_ip->ip_p == PROTO_ICMP) printf("Protocol : ICMP");
+            if(paquet_ip->ip_p == PROTO_TCP) printf(" Protocol : TCP");
+            else if(paquet_ip->ip_p == PROTO_UDP) printf(" Protocol : UDP");
+            else if(paquet_ip->ip_p == PROTO_ICMP) printf(" Protocol : ICMP");
             else printf("Portocol : %hu", paquet_ip->ip_p);
             printf("\n");
 
@@ -118,9 +118,9 @@ void ipV6(const u_char* paquet, int verbosite)
             printf(" > ");
             printf("%s", dst);
 
-            if (ip6->ip6_ctlun.ip6_un1.ip6_un1_nxt == PROTO_TCP) printf("Protocol : TCP");
-            else if (ip6->ip6_ctlun.ip6_un1.ip6_un1_nxt == PROTO_UDP) printf("Protocol : UDP");
-            else if (ip6->ip6_ctlun.ip6_un1.ip6_un1_nxt == PROTO_ICMPV6) printf("Protocol : ICMPv6");
+            if (ip6->ip6_ctlun.ip6_un1.ip6_un1_nxt == PROTO_TCP) printf(" Protocol : TCP");
+            else if (ip6->ip6_ctlun.ip6_un1.ip6_un1_nxt == PROTO_UDP) printf(" Protocol : UDP");
+            else if (ip6->ip6_ctlun.ip6_un1.ip6_un1_nxt == PROTO_ICMPV6) printf(" Protocol : ICMPv6");
             else printf("Next header : %hu", ip6->ip6_ctlun.ip6_un1.ip6_un1_nxt);
             break;
 
