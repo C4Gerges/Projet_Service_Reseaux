@@ -36,7 +36,8 @@ void tcp(const u_char* paquet, int taille, int verbosite)
 
     int data = taille - data_offset;
 
-    switch (verbosite) {
+    switch (verbosite)
+    {
         case 1:
             printf(" (TCP) ");
             break;
@@ -65,36 +66,41 @@ void tcp(const u_char* paquet, int taille, int verbosite)
     {
         ftp(paquet + data_offset, data, verbosite);
     }
-    else if (dst_port == 80 && is_push(flags))
+    else if(dst_port == 80 && is_push(flags))
     {
         http_request(paquet+data_offset, data, verbosite);
     }
-    else if (src_port == 80)
+    else if(src_port == 80)
     {
         http_rep(paquet+data_offset, data, verbosite);
     }
-    else if ((dst_port == 25) && is_push(flags))
+    else if((dst_port == 25) && is_push(flags))
     {
         smtp_cmd(paquet + data_offset, data, verbosite);
     }
-    else if ((src_port == 25) && is_push(flags))
+    else if((src_port == 25) && is_push(flags))
     {
         smtp_rep(paquet + data_offset, data, verbosite);
     }
-    else if (dst_port == 143 && is_push(flags))
+    else if(dst_port == 143 && is_push(flags))
     {
         imap_request(paquet + data_offset, data, verbosite);
     }
-    else if (src_port == 143 && is_push(flags))
+    else if(src_port == 143 && is_push(flags))
     {
         imap_rep(paquet + data_offset, data, verbosite);
     }
-    else if (dst_port == 110 && is_push(flags))
+    else if(dst_port == 110 && is_push(flags))
     {
         pop_request(paquet + data_offset, data, verbosite);
     }
-    else if (src_port == 110 && is_push(flags))
+    else if(src_port == 110 && is_push(flags))
     {
         pop_rep(paquet + data_offset, data, verbosite);
     }
+    else if((src_port == 53 || dst_port == 53 )&& is_push(flags) )
+    {
+        dns(paquet + data_offset + 2, data + 2, verbosite);
+    }
+    
 }

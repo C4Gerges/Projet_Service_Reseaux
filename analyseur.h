@@ -4,6 +4,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <ctype.h>
+#include <arpa/inet.h>
 #include <net/ethernet.h>
 #include <netinet/if_ether.h>
 #include <netinet/ip.h>
@@ -13,6 +14,8 @@
 #include <netinet/udp.h>
 #include <netinet/ip_icmp.h>
 #include <netinet/icmp6.h>
+#define SUPPORT_DHCP
+#include "bootp.h"
 
 
 #define PROTO_TCP 06
@@ -50,6 +53,10 @@ void rarp(const u_char*, int);
 
 //udp.c
 void udp(const u_char*, int);
+void bootp(const u_char*, int, int);
+
+//dns.c
+void dns(const u_char*, int, int);
 
 //icmp.c
 void icmp_msg(const u_char*, int);
