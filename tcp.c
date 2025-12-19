@@ -62,9 +62,13 @@ void tcp(const u_char* paquet, int taille, int verbosite)
     {
         telnet(paquet + data_offset, data, verbosite);
     }
-    else if(src_port == 20 || dst_port == 21 || src_port == 21)
+    else if((dst_port == 20 || dst_port == 21) && is_push(flags))
     {
-        ftp(paquet + data_offset, data, verbosite);
+        ftp_cmd(paquet + data_offset, data, verbosite);
+    }
+    else if ((src_port == 20 || src_port == 21) && is_push(flags))
+    {
+        ftp_rep(paquet + data_offset, data, verbosite);
     }
     else if(dst_port == 80 && is_push(flags))
     {

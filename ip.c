@@ -1,8 +1,5 @@
 #include "analyseur.h"
 
-/***
- * Ne pas oublier de mettre plus de détails sur les parties des header
- *  */ 
 void ipV4(const u_char* paquet, int verbosite)
 {
     struct ip * paquet_ip = (struct ip*) paquet;

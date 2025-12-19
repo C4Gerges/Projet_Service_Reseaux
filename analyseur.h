@@ -23,14 +23,6 @@
 #define PROTO_ICMP 01
 #define PROTO_ICMPV6 58
 
-#define CHK(op)                                                                \
-    do {                                                                       \
-        if ((op) == -1) {                                                      \
-            perror(#op);                                                       \
-            exit(1);                                                           \
-        }                                                                      \
-    } while (0)
-
 struct param
 {
     int v; // Pour le niveau de verbosité
@@ -66,7 +58,8 @@ void icmpv6_msg(const u_char*, int);
 void tcp(const u_char*, int, int);
 
 //ftp.c
-void ftp(const u_char*, int, int);
+void ftp_cmd(const u_char*, int, int);
+void ftp_rep(const u_char*, int, int);
 
 //http.c
 void http_request(const u_char*, int, int);
