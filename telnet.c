@@ -19,7 +19,8 @@
 
 const char* telnet_cmd(u_char cmd)
 {
-    switch (cmd) {
+    switch (cmd) 
+    {
         case TELNET_SE:   return "SE";
         case TELNET_NOP:  return "NOP";
         case TELNET_DM:   return "Data Mark";
@@ -42,7 +43,8 @@ const char* telnet_cmd(u_char cmd)
 
 const char* telnet_option(u_char opt)
 {
-    switch (opt) {
+    switch (opt) 
+    {
         case 0:  return "Binary";
         case 1:  return "Echo";
         case 3:  return "Suppress Go Ahead";
@@ -65,20 +67,22 @@ int is_commande(const u_char p)
 
 int traite_commande(const u_char* paquet, int data)
 {
-    // paquet[0] doit être IAC 
-    if (paquet == NULL || data <= 0) {
+    if (paquet == NULL || data <= 0) 
+    {
         return 0;
     }
 
-    if (data < 2) {
+    if (data < 2) 
+    {
         return 1;
     }
 
     u_char cmd = paquet[1];
 
-    if (cmd == TELNET_WILL || cmd == TELNET_WONT ||
-        cmd == TELNET_DO   || cmd == TELNET_DONT) {
-        if (data >= 3) {
+    if (cmd == TELNET_WILL || cmd == TELNET_WONT || cmd == TELNET_DO   || cmd == TELNET_DONT) 
+    {
+        if (data >= 3) 
+        {
             u_char opt = paquet[2];
             printf(" [%s %s]", telnet_cmd(cmd), telnet_option(opt));
             return 3;
@@ -86,14 +90,18 @@ int traite_commande(const u_char* paquet, int data)
         return data;
     }
 
-    if (cmd == TELNET_SB) {
-        if (data < 3) {
+    if (cmd == TELNET_SB) 
+    {
+        if (data < 3)
+        {
             return data;
         }
         u_char opt = paquet[2];
         int i = 3;
-        while (i + 1 < data) {
-            if (paquet[i] == TELNET_IAC && paquet[i + 1] == TELNET_SE) {
+        while (i + 1 < data) 
+        {
+            if (paquet[i] == TELNET_IAC && paquet[i + 1] == TELNET_SE) 
+            {
                 i += 2;
                 break;
             }
@@ -112,7 +120,8 @@ void telnet_analyse(const u_char* paquet, int data )
 {
     int i = 0;
     char *requete = malloc((sizeof(char))*data + 1);
-    if (requete == NULL) {
+    if (requete == NULL) 
+    {
         printf("erreur malloc telnet ligne 65");
         exit(EXIT_FAILURE);
     }
@@ -125,7 +134,8 @@ void telnet_analyse(const u_char* paquet, int data )
         if(is_commande(paquet[i]))
         {
             int avance = traite_commande(paquet + i, data - i);
-            if (avance <= 0) {
+            if (avance <= 0) 
+            {
                 avance = 1;
             }
             i += avance;
