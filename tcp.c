@@ -65,16 +65,24 @@ void tcp(const u_char* paquet, int taille, int verbosite)
     {
         http_request(paquet+data_offset, data, verbosite);
     }
-    else if (src_port == 80 && is_push(flags))
+    else if (src_port == 80)
     {
         http_rep(paquet+data_offset, data, verbosite);
     }
-    else if ((dst_port == 25 || dst_port == 587) && is_push(flags))
+    else if ((dst_port == 25) && is_push(flags))
     {
-        smtp_request(paquet + data_offset, data, verbosite);
+        smtp_cmd(paquet + data_offset, data, verbosite);
     }
-    else if ((src_port == 25 || src_port == 587) && is_push(flags))
+    else if ((src_port == 25) && is_push(flags))
     {
-        smtp_response(paquet + data_offset, data, verbosite);
+        smtp_rep(paquet + data_offset, data, verbosite);
+    }
+    else if (dst_port == 143 && is_push(flags))
+    {
+        imap_request(paquet + data_offset, data, verbosite);
+    }
+    else if (src_port == 143 && is_push(flags))
+    {
+        imap_rep(paquet + data_offset, data, verbosite);
     }
 }

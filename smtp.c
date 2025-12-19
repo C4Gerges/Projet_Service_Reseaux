@@ -81,19 +81,6 @@ void affiche_cmd(char * cmd, int id)
     }
 }
 
-
-// static int smtp_code_reponse(const char *ligne, int taille)
-// {
-//     if (ligne == NULL || taille < 3) return -1;
-//     if (!isdigit((unsigned char)ligne[0]) ||
-//         !isdigit((unsigned char)ligne[1]) ||
-//         !isdigit((unsigned char)ligne[2])) {
-//         return -1;
-//     }
-
-//     return (ligne[0] - '0') * 100 + (ligne[1] - '0') * 10 + (ligne[2] - '0');
-// }
-
 void smtp_cmd(const u_char* paquet, int data, int verbosite)
 {
     struct smtp* head = cmd_extract(paquet, data);
