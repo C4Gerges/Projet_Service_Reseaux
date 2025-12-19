@@ -47,7 +47,7 @@ void ipV4(const u_char* paquet, int verbosite)
             printf("Longueur totale: %hu octets\n", ntohs(paquet_ip->ip_len));
             printf("Identification: 0x%04x \n", ntohs(paquet_ip->ip_id));
             printf("Flags: 0x%01x (DF:%u, MF:%u)\n", flags, (flags & 0x2) != 0, (flags & 0x1) != 0);
-            printf("Offset fragment: %hu\n", paquet_ip->ip_off); //ERR
+            printf("Offset fragment: %hu\n", paquet_ip->ip_off); 
             printf("TTL: %hu\n", paquet_ip->ip_ttl);
             printf("Checksum: 0x%04x\n", ntohs(paquet_ip->ip_sum));
             
@@ -127,7 +127,7 @@ void ipV6(const u_char* paquet, int verbosite)
 
             printf("Version: %u\n", 6);
             printf("Classe de trafic: 0x%02x\n", traffic_class);
-            printf("Flow label: 0x%05x\n", ntohl(ip6->ip6_ctlun.ip6_un1.ip6_un1_flow)); //ERR
+            printf("Flow label: 0x%05x\n", ntohl(ip6->ip6_ctlun.ip6_un1.ip6_un1_flow));
             printf("Longueur payload: %hu octets\n", ntohs(ip6->ip6_ctlun.ip6_un1.ip6_un1_plen));
             
             if (ip6->ip6_ctlun.ip6_un1.ip6_un1_nxt == PROTO_TCP) printf("Protocol : TCP");
