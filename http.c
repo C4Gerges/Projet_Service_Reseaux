@@ -108,7 +108,7 @@ void http_rep(const u_char* paquet, int data, int verbosite)
                     
                 case 3:
                 printf("\n===== HTTP =====\n");
-                printf("%s\n", paquet);
+                printf("%s\n", requete);
                 break;
             }
                 
