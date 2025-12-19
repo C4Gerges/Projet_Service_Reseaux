@@ -73,3 +73,6 @@ void smtp_rep(const u_char*, int, int);
 void imap_request(const u_char*, int, int);
 void imap_rep(const u_char*, int, int); 
 
+//pop.c
+void pop_request(const u_char*, int, int);
+void pop_rep(const u_char*, int, int);

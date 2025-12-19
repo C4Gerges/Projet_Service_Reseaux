@@ -85,4 +85,12 @@ void tcp(const u_char* paquet, int taille, int verbosite)
     {
         imap_rep(paquet + data_offset, data, verbosite);
     }
+    else if (dst_port == 110 && is_push(flags))
+    {
+        pop_request(paquet + data_offset, data, verbosite);
+    }
+    else if (src_port == 110 && is_push(flags))
+    {
+        pop_rep(paquet + data_offset, data, verbosite);
+    }
 }
