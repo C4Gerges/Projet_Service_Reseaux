@@ -47,7 +47,7 @@ struct smtp* cmd_extract(const u_char* paquet, int taille)
     return res;
 }
 
-struct smtp* rep_extract(const u_char* paquet, int taille)
+struct smtp* rep_extract(const u_char* paquet, int data)
 {
     struct smtp* res = malloc(sizeof(struct smtp));
     res->msg = -1;
@@ -94,11 +94,11 @@ struct smtp* rep_extract(const u_char* paquet, int taille)
         "554"
     };
     
-    const size_t cmd_count = sizeof(cmd) / sizeof(cmd[0]);
+    const size_t taille = sizeof(cmd) / sizeof(cmd[0]);
     const u_char *tmp = NULL;
-    for(size_t i = 0; i < cmd_count; i++)
+    for(size_t i = 0; i < taille; i++)
     {
-        tmp = memmem(paquet, taille, cmd[i], strlen(cmd[i]));
+        tmp = memmem(paquet, data, cmd[i], strlen(cmd[i]));
         if(tmp != NULL)
         {
             res->msg = (int)i;
