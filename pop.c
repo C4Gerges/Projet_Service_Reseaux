@@ -18,28 +18,6 @@ static int pop_ligne_taille(const u_char *paquet, int taille)
     return -1;
 }
 
-void pop_extract(const char *ligne, int len, char *token, size_t token_len)
-{
-    size_t i = 0;
-    while (i < (size_t)len && (ligne[i] == ' ' || ligne[i] == '\t')) 
-    {
-        i++;
-    }
-
-    size_t t = 0;
-    while (i < (size_t)len && ligne[i] != ' ' && ligne[i] != '\t' && t + 1 < token_len) 
-    {
-        char ch = ligne[i];
-        if (ch >= 'a' && ch <= 'z') 
-        {
-            ch = (char)(ch - 32);
-        }
-        token[t++] = ch;
-        i++;
-    }
-    token[t] = '\0';
-}
-
 void affichage_pop(const char *buf, int len)
 {
     for (int i = 0; i < len; i++) 
@@ -104,9 +82,6 @@ void pop_request(const u_char *paquet, int data, int verbosite)
             memcpy(requete, paquet, (size_t)ligne);
             requete[ligne] = '\0';
             
-            char cmd[32] = {0};
-            pop_extract(requete, ligne, cmd, sizeof(cmd));
-            
             
             switch (verbosite) {
                 case 1:
@@ -121,11 +96,6 @@ void pop_request(const u_char *paquet, int data, int verbosite)
                 
                 case 3:
                 printf("\n===== POP3 =====\n");
-                if (cmd[0] != '\0') 
-                {
-                    printf("Commande: %s\n", cmd);
-                }
-                printf("Ligne: ");
                 affichage_pop(requete, ligne);
                 printf("\n");
                 break;
@@ -151,9 +121,6 @@ void pop_rep(const u_char *paquet, int data, int verbosite)
             memcpy(requete, paquet, (size_t)ligne);
             requete[ligne] = '\0';
             
-            char status[32] = {0};
-            pop_extract(requete, ligne, status, sizeof(status));
-            
             
             switch (verbosite) {
                 case 1:
@@ -168,11 +135,6 @@ void pop_rep(const u_char *paquet, int data, int verbosite)
                 
                 case 3:
                     printf("\n===== POP3 =====\n");
-                    if (status[0] != '\0') 
-                    {
-                        printf("Statut: %s\n", status);
-                    }
-                    printf("Ligne: ");
                     affichage_pop(requete, ligne);
                     printf("\n");
                     break;
